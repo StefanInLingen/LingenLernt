@@ -150,15 +150,8 @@ async function route() {
 // ---------- Startseite: alle Kurse ----------
 
 async function zeigeStart() {
-  const faecher = await ladeJson("faecher/index.json");
-  const kacheln = faecher.flatMap((f) => (f.jahrgaenge || []).map((j) => `
-    <a class="vl-kachel kurs-kachel" href="#/${esc(f.fach)}/${esc(j.id)}">
-      ${f.bild ? `<img src="${esc(f.bild)}" alt="">` : `<div class="vl-platzhalter"></div>`}
-      <div class="vl-kachel-titel">${esc(f.name)}</div>
-      <div class="leise">${esc(j.titel || j.id)}</div>
-    </a>`)).join("");
-  const liste = kacheln ? `<h2 style="margin-top:0">Vorlesungen</h2><div class="vl-kacheln kurs-kacheln">${kacheln}</div>` : "";
-  $app().innerHTML = (liste || `<div class="karte"><p>Noch keine Kurse angelegt.</p></div>`) + LERNKONZEPT;
+  // Keine öffentliche Kursliste: Studierende erreichen ihren Kurs über den Link der Lehrveranstaltung.
+  $app().innerHTML = LERNKONZEPT;
 }
 
 // Erklärung des Lernkonzepts für Studierende (fachunabhängig).
@@ -206,6 +199,19 @@ const LERNKONZEPT = `
   </ul>
 </section>`;
 
+// Kernaspekte von Constructive Alignment, kompakt auf jeder Kursseite.
+const KONZEPT_KURZ = `
+<section class="karte konzept konzept-kurz">
+  <h3 style="margin-top:0">So lernst du hier: Constructive Alignment</h3>
+  <p>Lernziele, Lernaktivitäten und Prüfung sind aufeinander abgestimmt (Biggs, 1996). Für dich heißt das:</p>
+  <ul>
+    <li><strong>Lernziele</strong> sagen, was du nach einem Thema <em>können</em> sollst – lies sie zuerst.</li>
+    <li><strong>Aufgaben</strong> gehören jeweils zu genau einem Lernziel. Erst selbst lösen, dann die Beispiellösung ansehen: Aktives Abfragen wirkt besser als erneutes Lesen.</li>
+    <li><strong>Prüfung:</strong> Die Klausur prüft die Lernziele. Ein Lernziel gilt als geschafft, wenn du alle Aufgaben dazu gelöst hast.</li>
+  </ul>
+  <p class="leise" style="margin-bottom:0"><a href="#/">Mehr zum Lernkonzept und Quellen</a></p>
+</section>`;
+
 // ---------- Kursseite ----------
 
 const datum = (iso) => iso ? new Date(iso + "T12:00:00").toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }) : "";
@@ -250,7 +256,8 @@ async function zeigeKurs(fach, jg, themaSlug) {
           <div class="leise">${(dt.lernziele || []).length} Lernziele · ${(dt.aufgaben || []).length} Aufgaben</div>
           ${t.hinzugefuegt ? `<div class="leise">hinzugefügt am ${datum(t.hinzugefuegt)}</div>` : ""}
           <div class="balken"><div style="width:${Math.round(q * 100)}%"></div></div></a>`;
-      }).join("")}</div>`;
+      }).join("")}</div>
+      ${KONZEPT_KURZ}`;
     $app().innerHTML = rahmen(leiste, fach, jg, themaSlug, inhalt);
     return;
   }

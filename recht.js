@@ -105,7 +105,8 @@ const Recht = (() => {
     <h2 style="margin-top:0">Datenschutzhinweise</h2>
     <p class="leise">Stand: ${STAND}</p>
     <h3>1. Verantwortlicher</h3>
-    <p>${KONTAKT.name}, Hochschule Osnabrück, Campus Lingen, Kaiserstraße 10c, 49809 Lingen (Ems), E-Mail: <a href="mailto:${KONTAKT.mail}">${KONTAKT.mail}</a>.<br>
+    <p>Hochschule Osnabrück, Albrechtstraße 30, 49076 Osnabrück, vertreten durch das Präsidium. Weitere Angaben findest du auf der <a href="https://www.hs-osnabrueck.de/datenschutz/" target="_blank" rel="noopener">Website der Hochschule</a>.<br>
+    Ansprechpartner für LingenLernt: ${KONTAKT.name}, Campus Lingen, Kaiserstraße 10c, 49809 Lingen (Ems), E-Mail: <a href="mailto:${KONTAKT.mail}">${KONTAKT.mail}</a>.<br>
     Den Datenschutzbeauftragten der Hochschule Osnabrück erreichst du über die Website der Hochschule.</p>
 
     <h3>2. Kein Konto, keine Anmeldung</h3>
